@@ -1,0 +1,27 @@
+id: event_logging
+name: Event Logging Configuration
+description: >
+  Verifies audit policy and event log settings are enabled for security events
+  per ISO 27001 A.12.4.1 Event logging.
+standard: ISO27001
+control_ids:
+  - A.12.4.1
+version: "1.0.0"
+shell_preference: powershell
+schedule_cron: "0 4 * * *"
+remediation_mode: report_only
+
+criteria:
+  audit_logon: true
+  audit_policy_change: true
+  security_log_max_size_mb: 1024
+  security_log_retention: overwrite_as_needed
+
+probes:
+  - id: audit_policy
+    description: Read advanced audit policy configuration
+    template_id: ps_event_logging
+    shell: powershell
+
+expected_output_patterns:
+  logon_audit: "Logon\\s+(Success|Failure)\\s+(Success and Failure|Success|Failure)"

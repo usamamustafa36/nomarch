@@ -1,0 +1,17 @@
+id: iso27701_powershell_logging
+name: PowerShell Script Block Logging
+description: Verifies PowerShell script block logging is enabled. Aligned with ISO/IEC 27701 6.9.4.1.
+standard: ISO27701
+control_ids:
+- 6.9.4.1
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 4 * * *
+remediation_mode: report_only
+criteria:
+  powershell_script_block_logging: true
+probes:
+- id: powershell_logging
+  description: PowerShell Script Block Logging
+  template_id: ps_powershell_logging
+  shell: powershell

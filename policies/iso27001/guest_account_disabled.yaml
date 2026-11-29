@@ -1,0 +1,29 @@
+id: guest_account_disabled
+name: Guest Account Disabled
+description: >
+  Verifies the built-in Guest account is disabled per ISO 27001 A.8.2
+  Privileged access rights and A.8.3 Information access restriction.
+standard: ISO27001
+control_ids:
+  - A.8.2
+  - A.8.3
+version: "1.0.0"
+shell_preference: powershell
+schedule_cron: "0 5 * * *"
+remediation_mode: report_only
+
+criteria:
+  guest_account_must_be_disabled: true
+  forbidden_states:
+    - Enabled
+    - Active
+
+probes:
+  - id: guest_account_status
+    description: Check whether the built-in Guest account is disabled
+    template_id: ps_guest_account
+    shell: powershell
+
+expected_output_patterns:
+  guest_enabled: "Guest account enabled:\\s+(True|False)"
+  guest_active: "Guest account active:\\s+(True|False)"

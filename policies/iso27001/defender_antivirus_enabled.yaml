@@ -1,0 +1,26 @@
+id: defender_antivirus_enabled
+name: Microsoft Defender Antivirus Status
+description: >
+  Verifies Microsoft Defender Antivirus is enabled with real-time protection and
+  current signatures per ISO 27001 A.8.7 Protection against malware.
+standard: ISO27001
+control_ids:
+  - A.8.7
+  - A.8.16
+version: "1.0.0"
+shell_preference: powershell
+schedule_cron: "0 2 * * *"
+remediation_mode: report_only
+
+criteria:
+  antivirus_enabled: true
+  real_time_protection_enabled: true
+  am_service_enabled: true
+  max_signature_age_days: 7
+  tamper_protection_enabled: true
+
+probes:
+  - id: defender_status
+    description: Check Microsoft Defender Antivirus status via Get-MpComputerStatus
+    template_id: ps_defender_antivirus_status
+    shell: powershell

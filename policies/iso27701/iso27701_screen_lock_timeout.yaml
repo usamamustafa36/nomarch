@@ -1,0 +1,18 @@
+id: iso27701_screen_lock_timeout
+name: Interactive Session Lock Timeout
+description: Verifies the machine locks after no more than 15 minutes of inactivity. Aligned with ISO/IEC
+  27701 6.6.2.3.
+standard: ISO27701
+control_ids:
+- 6.6.2.3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 3 * * *
+remediation_mode: report_only
+criteria:
+  screen_lock_timeout_max_seconds: 900
+probes:
+- id: screen_lock_timeout
+  description: Interactive Session Lock Timeout
+  template_id: ps_screen_lock_timeout
+  shell: powershell

@@ -1,0 +1,19 @@
+id: iso27002_audit_logon_events
+name: Logon Event Auditing
+description: Verifies success and failure auditing is enabled for logon events. Aligned with ISO/IEC 27002
+  8.15, 8.16.
+standard: ISO27002
+control_ids:
+- '8.15'
+- '8.16'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  audit_logon_enabled: true
+probes:
+- id: audit_logon_events
+  description: Logon Event Auditing
+  template_id: ps_audit_logon_events
+  shell: powershell

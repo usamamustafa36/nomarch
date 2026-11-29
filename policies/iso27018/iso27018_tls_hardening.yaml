@@ -1,0 +1,17 @@
+id: iso27018_tls_hardening
+name: Legacy TLS Protocols Disabled
+description: Verifies TLS 1.0 is disabled at the SCHANNEL layer. Aligned with ISO/IEC 27018 10.1.1.
+standard: ISO27018
+control_ids:
+- 10.1.1
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  tls10_disabled: true
+probes:
+- id: tls_hardening
+  description: Legacy TLS Protocols Disabled
+  template_id: ps_tls_hardening
+  shell: powershell

@@ -1,0 +1,18 @@
+id: iso27017_local_admins_audit
+name: Local Administrators Group Membership
+description: Verifies the local Administrators group has no more than the approved number of members.
+  Aligned with ISO/IEC 27017 9.2.3.
+standard: ISO27017
+control_ids:
+- 9.2.3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 2 * * *
+remediation_mode: report_only
+criteria:
+  max_local_admins: 3
+probes:
+- id: local_admins_audit
+  description: Local Administrators Group Membership
+  template_id: ps_local_admins_audit
+  shell: powershell

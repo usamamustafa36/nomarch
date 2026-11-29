@@ -1,0 +1,99 @@
+
+# Full production stack for a VPS: Postgres + backend + gateway + frontend
+# behind Caddy (automatic HTTPS). Copy .env.example to .env first.
+#
+#   docker compose up -d --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: compliance
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: compliance
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U compliance"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://compliance:${DB_PASSWORD}@postgres:5432/compliance
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?set ADMIN_API_KEY in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      ORG_API_KEY: ${ORG_API_KEY:-}
+      ENROLLMENT_TOKEN: ${ENROLLMENT_TOKEN:-demo-enrollment-token}
+      GATEWAY_URL: https://${GW_DOMAIN}
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:-dev-gateway-key}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CORS_ORIGINS: https://${APP_DOMAIN}
+      AUTO_REPAIR_ENABLED: "true"
+    volumes:
+      - ./policies:/app/policies
+
+  gateway:
+    build:
+      context: .
+      dockerfile: deploy/gateway/Dockerfile
+    restart: unless-stopped
+    environment:
+      ORG_API_KEY: ${GATEWAY_API_KEY:-dev-gateway-key}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      USE_LLM: "true"
+      POLICIES_DIR: /app/policies
+    volumes:
+      # Shared with the backend: self-healing rewrites templates + policy
+      # versions here and the backend picks up the new checksums.
+      - ./policies:/app/policies
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_GATEWAY_URL: https://${GW_DOMAIN}
+        NEXT_PUBLIC_GATEWAY_API_KEY: ${GATEWAY_API_KEY:-dev-gateway-key}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000
+      BACKEND_API_KEY: ${ADMIN_API_KEY}
+      REQUIRE_LOGIN: "true"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env}
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN in .env}
+      GW_DOMAIN: ${GW_DOMAIN:?set GW_DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+      - gateway
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

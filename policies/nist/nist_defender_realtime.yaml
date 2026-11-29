@@ -1,0 +1,18 @@
+id: nist_defender_realtime
+name: Microsoft Defender Real-Time Protection
+description: Verifies Defender real-time and behavior monitoring are active. Aligned with NIST SP 800-53
+  SI-3.
+standard: NIST-800-53
+control_ids:
+- SI-3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 2 * * *
+remediation_mode: report_only
+criteria:
+  real_time_protection_enabled: true
+probes:
+- id: defender_realtime
+  description: Microsoft Defender Real-Time Protection
+  template_id: ps_defender_realtime
+  shell: powershell

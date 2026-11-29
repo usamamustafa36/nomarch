@@ -1,0 +1,17 @@
+id: iso20000_smbv1_disabled
+name: SMBv1 Protocol Disabled
+description: Verifies the legacy SMBv1 server protocol is disabled. Aligned with ISO/IEC 20000-1 8.6.2.
+standard: ISO20000-1
+control_ids:
+- 8.6.2
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 2 * * *
+remediation_mode: report_only
+criteria:
+  smbv1_disabled: true
+probes:
+- id: smbv1_disabled
+  description: SMBv1 Protocol Disabled
+  template_id: ps_smbv1_disabled
+  shell: powershell

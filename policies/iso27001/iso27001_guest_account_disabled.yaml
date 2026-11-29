@@ -1,0 +1,18 @@
+id: iso27001_guest_account_disabled
+name: Built-in Guest Account Disabled
+description: Verifies the built-in Guest account is disabled. Aligned with ISO/IEC 27001 A.8.2, A.8.3.
+standard: ISO27001
+control_ids:
+- A.8.2
+- A.8.3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 3 * * *
+remediation_mode: report_only
+criteria:
+  guest_account_disabled: true
+probes:
+- id: guest_account_disabled
+  description: Built-in Guest Account Disabled
+  template_id: ps_guest_account_disabled
+  shell: powershell

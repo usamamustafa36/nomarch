@@ -1,0 +1,17 @@
+id: nist_defender_tamper
+name: Microsoft Defender Tamper Protection
+description: Verifies Defender tamper protection is enabled. Aligned with NIST SP 800-53 SI-3.
+standard: NIST-800-53
+control_ids:
+- SI-3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 2 * * *
+remediation_mode: report_only
+criteria:
+  tamper_protection_enabled: true
+probes:
+- id: defender_tamper
+  description: Microsoft Defender Tamper Protection
+  template_id: ps_defender_tamper
+  shell: powershell

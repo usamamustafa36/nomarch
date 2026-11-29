@@ -1,0 +1,117 @@
+.star-border-container {
+  display: inline-block;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.star-border-container:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.border-gradient-bottom {
+  position: absolute;
+  width: 300%;
+  height: 50%;
+  opacity: 0.85;
+  bottom: -11px;
+  right: -250%;
+  border-radius: 50%;
+  animation: star-movement-bottom 6s linear infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.border-gradient-top {
+  position: absolute;
+  opacity: 0.85;
+  width: 300%;
+  height: 50%;
+  top: -10px;
+  left: -250%;
+  border-radius: 50%;
+  animation: star-movement-top 6s linear infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.inner-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: linear-gradient(to bottom, rgba(18, 15, 23, 0.96), rgba(10, 10, 14, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.85rem 1.65rem;
+  border-radius: 20px;
+  z-index: 1;
+  white-space: nowrap;
+  line-height: 1.2;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.star-border-container:hover .inner-content {
+  background: linear-gradient(to bottom, rgba(24, 20, 32, 0.98), rgba(14, 14, 20, 0.99));
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.star-border-container.secondary .inner-content {
+  background: linear-gradient(to bottom, rgba(14, 18, 28, 0.92), rgba(8, 12, 18, 0.96));
+  color: #e7ecf3;
+  font-weight: 500;
+}
+
+.star-border-container.small .inner-content {
+  font-size: 0.8rem;
+  padding: 0.5rem 1rem;
+  border-radius: 16px;
+}
+
+.star-border-container.small {
+  border-radius: 16px;
+}
+
+.star-border-container.block {
+  display: block;
+  width: 100%;
+}
+
+.star-border-container.block .inner-content {
+  width: 100%;
+}
+
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}

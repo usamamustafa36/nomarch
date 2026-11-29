@@ -1,0 +1,16 @@
+# Automatic HTTPS for the three public endpoints.
+# app.example.com  -> dashboard
+# api.example.com  -> backend (agents enroll + report here)
+# gw.example.com   -> gateway (agents + browser call Gemini services here)
+
+{$APP_DOMAIN} {
+	reverse_proxy frontend:3000
+}
+
+{$API_DOMAIN} {
+	reverse_proxy backend:8000
+}
+
+{$GW_DOMAIN} {
+	reverse_proxy gateway:8100
+}

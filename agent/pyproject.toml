@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compliance-agent"
+version = "0.1.0"
+description = "Windows compliance agent with CrewAI orchestration"
+requires-python = ">=3.10"
+dependencies = [
+    "compliance-shared",
+    "httpx>=0.26",
+    "croniter>=2.0",
+    "crewai>=0.150",
+    "crewai-tools>=0.14",
+    "pydantic-settings>=2.1",
+]
+
+[project.optional-dependencies]
+windows = ["pywin32>=306"]
+packaging = ["pyinstaller>=6.3"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*"]
+
+[project.scripts]
+compliance-agent = "agent.main:main"

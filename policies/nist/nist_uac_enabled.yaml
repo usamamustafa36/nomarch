@@ -1,0 +1,19 @@
+id: nist_uac_enabled
+name: User Account Control Enabled
+description: Verifies User Account Control (UAC) is enabled for administrative elevation. Aligned with
+  NIST SP 800-53 AC-2, AC-6.
+standard: NIST-800-53
+control_ids:
+- AC-2
+- AC-6
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  uac_enabled: true
+probes:
+- id: uac_enabled
+  description: User Account Control Enabled
+  template_id: ps_uac_enabled
+  shell: powershell

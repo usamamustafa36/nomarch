@@ -1,0 +1,19 @@
+id: nist_windows_update_service
+name: Windows Update Service Enabled
+description: Verifies the Windows Update service is available so patches can be applied. Aligned with
+  NIST SP 800-53 RA-5, SI-2.
+standard: NIST-800-53
+control_ids:
+- RA-5
+- SI-2
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 2 * * *
+remediation_mode: report_only
+criteria:
+  windows_update_service_enabled: true
+probes:
+- id: windows_update_service
+  description: Windows Update Service Enabled
+  template_id: ps_windows_update_service
+  shell: powershell

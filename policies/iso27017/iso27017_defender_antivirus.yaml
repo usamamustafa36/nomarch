@@ -1,0 +1,19 @@
+id: iso27017_defender_antivirus
+name: Microsoft Defender Antivirus Enabled
+description: Verifies Microsoft Defender Antivirus and its anti-malware service are enabled. Aligned with
+  ISO/IEC 27017 12.2.1.
+standard: ISO27017
+control_ids:
+- 12.2.1
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 4 * * *
+remediation_mode: report_only
+criteria:
+  antivirus_enabled: true
+  am_service_enabled: true
+probes:
+- id: defender_antivirus
+  description: Microsoft Defender Antivirus Enabled
+  template_id: ps_defender_antivirus
+  shell: powershell

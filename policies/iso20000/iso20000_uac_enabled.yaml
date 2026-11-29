@@ -1,0 +1,18 @@
+id: iso20000_uac_enabled
+name: User Account Control Enabled
+description: Verifies User Account Control (UAC) is enabled for administrative elevation. Aligned with
+  ISO/IEC 20000-1 8.7.3.
+standard: ISO20000-1
+control_ids:
+- 8.7.3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  uac_enabled: true
+probes:
+- id: uac_enabled
+  description: User Account Control Enabled
+  template_id: ps_uac_enabled
+  shell: powershell

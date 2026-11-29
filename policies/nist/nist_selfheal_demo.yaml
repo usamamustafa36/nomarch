@@ -1,0 +1,18 @@
+id: nist_selfheal_demo
+name: Self-Healing Demo (Firewall State)
+description: Demo probe that ships broken to exercise autonomous repair. Aligned with
+  NIST SP 800-53 SC-7.
+standard: NIST-800-53
+control_ids:
+- SC-7
+version: 1.0.1
+shell_preference: powershell
+schedule_cron: 0 2 * * *
+remediation_mode: report_only
+criteria:
+  all_profiles_enabled: true
+probes:
+- id: selfheal_demo
+  description: Self-Healing Demo (Firewall State)
+  template_id: ps_selfheal_demo
+  shell: powershell

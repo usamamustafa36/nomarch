@@ -1,0 +1,17 @@
+id: iso20000_powershell_logging
+name: PowerShell Script Block Logging
+description: Verifies PowerShell script block logging is enabled. Aligned with ISO/IEC 20000-1 8.6.3.
+standard: ISO20000-1
+control_ids:
+- 8.6.3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 4 * * *
+remediation_mode: report_only
+criteria:
+  powershell_script_block_logging: true
+probes:
+- id: powershell_logging
+  description: PowerShell Script Block Logging
+  template_id: ps_powershell_logging
+  shell: powershell

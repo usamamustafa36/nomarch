@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+*.spec.bak
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Env & secrets
+.env
+.env.local
+*.pem
+*.key
+certs/
+
+# Database
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PyInstaller
+agent/dist/
+agent/build/
+
+# Docker volumes
+postgres_data/
+redis_data/
+
+# Test & agent caches
+.pytest_cache/
+.agent_cache/
+
+# Build artifacts
+*.zip
+
+# Runtime org-authored/cloned policies (tenant data, needs a volume in prod)
+policies/_custom/
+
+# Tenant registry (org gateway keys) — server-side secret, never commit
+policies/.tenants.json
+
+# LaTeX build artifacts
+research/paper/*.aux
+research/paper/*.log
+research/paper/*.out
+figures/__pycache__/
+
+# External-eval generated inputs (regenerate) + third-party scripts (Save-Module)
+research/external_eval/corpus_files/
+research/external_eval/realworld_ps/
+
+# NOMARCH deploy
+.env.nomarch
+.nomarch/
+
+# Local scratch (not product)
+how-much-completed.md
+in

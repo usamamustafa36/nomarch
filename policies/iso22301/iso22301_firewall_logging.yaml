@@ -1,0 +1,17 @@
+id: iso22301_firewall_logging
+name: Windows Firewall Dropped-Packet Logging
+description: Verifies the firewall logs blocked connections on all profiles. Aligned with ISO 22301 8.4.
+standard: ISO22301
+control_ids:
+- '8.4'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  firewall_logging_enabled: true
+probes:
+- id: firewall_logging
+  description: Windows Firewall Dropped-Packet Logging
+  template_id: ps_firewall_logging
+  shell: powershell

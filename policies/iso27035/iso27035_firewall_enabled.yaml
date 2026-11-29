@@ -1,0 +1,22 @@
+id: iso27035_firewall_enabled
+name: Windows Firewall Enabled (All Profiles)
+description: Verifies Windows Defender Firewall is enabled on the Domain, Private and Public profiles.
+  Aligned with ISO/IEC 27035 6.2.
+standard: ISO27035
+control_ids:
+- '6.2'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 2 * * *
+remediation_mode: report_only
+criteria:
+  all_profiles_enabled: true
+  profiles:
+  - Domain
+  - Private
+  - Public
+probes:
+- id: firewall_enabled
+  description: Windows Firewall Enabled (All Profiles)
+  template_id: ps_firewall_enabled
+  shell: powershell

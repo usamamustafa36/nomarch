@@ -1,0 +1,7 @@
+{
+  "api_url": "http://localhost:8000",
+  "gateway_url": "http://localhost:8100",
+  "gateway_api_key": "dev-gateway-key",
+  "enrollment_token": "demo-enrollment-token",
+  "poll_interval_seconds": 30
+}

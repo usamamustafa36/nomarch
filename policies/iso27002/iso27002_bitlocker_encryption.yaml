@@ -1,0 +1,18 @@
+id: iso27002_bitlocker_encryption
+name: BitLocker System Drive Encryption
+description: Verifies the system drive is protected by BitLocker full-disk encryption. Aligned with ISO/IEC
+  27002 8.24.
+standard: ISO27002
+control_ids:
+- '8.24'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  system_drive_encrypted: true
+probes:
+- id: bitlocker_encryption
+  description: BitLocker System Drive Encryption
+  template_id: ps_bitlocker_encryption
+  shell: powershell

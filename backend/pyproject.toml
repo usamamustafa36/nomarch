@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compliance-backend"
+version = "0.1.0"
+description = "MSP control plane API for ISO 27001 compliance"
+requires-python = ">=3.10"
+dependencies = [
+    "compliance-shared",
+    "fastapi>=0.109",
+    "uvicorn[standard]>=0.27",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg2-binary>=2.9",
+    "python-jose[cryptography]>=3.3",
+    "PyJWT>=2.8",
+    "passlib[bcrypt]>=1.7",
+    "httpx>=0.26",
+    "pyyaml>=6.0",
+    "pydantic-settings>=2.1",
+    "cryptography>=42.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]

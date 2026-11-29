@@ -1,0 +1,17 @@
+id: iso27001_remote_registry_disabled
+name: Remote Registry Service Disabled
+description: Verifies the Remote Registry service is not running. Aligned with ISO/IEC 27001 A.8.9.
+standard: ISO27001
+control_ids:
+- A.8.9
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 3 * * *
+remediation_mode: report_only
+criteria:
+  remote_registry_disabled: true
+probes:
+- id: remote_registry_disabled
+  description: Remote Registry Service Disabled
+  template_id: ps_remote_registry_disabled
+  shell: powershell

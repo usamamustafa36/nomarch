@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compliance-shared"
+version = "0.1.0"
+description = "Shared Pydantic schemas for ISO 27001 compliance platform"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["compliance_shared*"]

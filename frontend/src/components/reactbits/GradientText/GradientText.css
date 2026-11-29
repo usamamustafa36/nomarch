@@ -1,0 +1,29 @@
+.animated-gradient-text {
+  position: relative;
+  margin: 0;
+  display: flex;
+  max-width: fit-content;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 0;
+  font-weight: inherit;
+  overflow: visible;
+}
+
+.animated-gradient-text .text-content {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.animated-gradient-text.hero-title .text-content {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}

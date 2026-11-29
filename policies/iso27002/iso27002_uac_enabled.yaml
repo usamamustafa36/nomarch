@@ -1,0 +1,19 @@
+id: iso27002_uac_enabled
+name: User Account Control Enabled
+description: Verifies User Account Control (UAC) is enabled for administrative elevation. Aligned with
+  ISO/IEC 27002 8.2, 8.3.
+standard: ISO27002
+control_ids:
+- '8.2'
+- '8.3'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 3 * * *
+remediation_mode: report_only
+criteria:
+  uac_enabled: true
+probes:
+- id: uac_enabled
+  description: User Account Control Enabled
+  template_id: ps_uac_enabled
+  shell: powershell

@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/gateway/Dockerfile
+    ports:
+      - "8100:8100"
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.0-flash}"
+      USE_LLM: "true"
+      GATEWAY_PORT: "8100"
+      POLICIES_DIR: /app/policies
+    volumes:
+      - ../../policies:/app/policies:ro

@@ -1,0 +1,18 @@
+id: iso27005_rdp_nla_required
+name: RDP Network Level Authentication Required
+description: Verifies Remote Desktop requires Network Level Authentication. Aligned with ISO/IEC 27005
+  8.2.
+standard: ISO27005
+control_ids:
+- '8.2'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 4 * * *
+remediation_mode: report_only
+criteria:
+  rdp_nla_required: true
+probes:
+- id: rdp_nla_required
+  description: RDP Network Level Authentication Required
+  template_id: ps_rdp_nla_required
+  shell: powershell

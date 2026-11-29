@@ -1,0 +1,26 @@
+id: local_admins
+name: Local Administrators Audit
+description: >
+  Audits membership of the local Administrators group to detect unauthorized
+  privileged accounts per ISO 27001 A.8.2 Privileged access rights.
+standard: ISO27001
+control_ids:
+  - A.8.2
+version: "1.0.0"
+shell_preference: powershell
+schedule_cron: "0 3 * * *"
+remediation_mode: report_only
+
+criteria:
+  max_local_admins: 3
+  forbidden_accounts: []
+  require_domain_only: false
+
+probes:
+  - id: local_admin_members
+    description: List members of local Administrators group
+    template_id: ps_local_admins
+    shell: powershell
+
+expected_output_patterns:
+  member_count: "(\\d+) member"

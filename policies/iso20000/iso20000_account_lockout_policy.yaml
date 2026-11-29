@@ -1,0 +1,19 @@
+id: iso20000_account_lockout_policy
+name: Account Lockout Policy
+description: Verifies accounts lock after repeated failed logons to resist brute force. Aligned with ISO/IEC
+  20000-1 8.7.3.
+standard: ISO20000-1
+control_ids:
+- 8.7.3
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 30 2 * * *
+remediation_mode: report_only
+criteria:
+  lockout_threshold: 5
+  lockout_duration_minutes: 15
+probes:
+- id: account_lockout_policy
+  description: Account Lockout Policy
+  template_id: ps_account_lockout_policy
+  shell: powershell

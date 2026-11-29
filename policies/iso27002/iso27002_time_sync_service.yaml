@@ -1,0 +1,18 @@
+id: iso27002_time_sync_service
+name: Windows Time Service Running
+description: Verifies the Windows Time service is running so event timestamps stay accurate. Aligned with
+  ISO/IEC 27002 8.9.
+standard: ISO27002
+control_ids:
+- '8.9'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 2 * * *
+remediation_mode: report_only
+criteria:
+  time_service_running: true
+probes:
+- id: time_sync_service
+  description: Windows Time Service Running
+  template_id: ps_time_sync_service
+  shell: powershell

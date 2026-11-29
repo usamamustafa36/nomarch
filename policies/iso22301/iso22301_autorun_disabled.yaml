@@ -1,0 +1,17 @@
+id: iso22301_autorun_disabled
+name: AutoPlay / AutoRun Disabled
+description: Verifies AutoRun is disabled for all drive types. Aligned with ISO 22301 8.3.
+standard: ISO22301
+control_ids:
+- '8.3'
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 2 * * *
+remediation_mode: report_only
+criteria:
+  autorun_disabled: true
+probes:
+- id: autorun_disabled
+  description: AutoPlay / AutoRun Disabled
+  template_id: ps_autorun_disabled
+  shell: powershell

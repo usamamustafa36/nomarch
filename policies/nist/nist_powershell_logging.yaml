@@ -1,0 +1,18 @@
+id: nist_powershell_logging
+name: PowerShell Script Block Logging
+description: Verifies PowerShell script block logging is enabled. Aligned with NIST SP 800-53 AU-2, AU-12.
+standard: NIST-800-53
+control_ids:
+- AU-2
+- AU-12
+version: 1.0.0
+shell_preference: powershell
+schedule_cron: 0 4 * * *
+remediation_mode: report_only
+criteria:
+  powershell_script_block_logging: true
+probes:
+- id: powershell_logging
+  description: PowerShell Script Block Logging
+  template_id: ps_powershell_logging
+  shell: powershell
