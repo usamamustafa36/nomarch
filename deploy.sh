@@ -275,7 +275,7 @@ case "$CMD" in
     build_frontend
     stop_services
     start_services
-    if wait_healthy "http://127.0.0.1:$BACKEND_PORT/v1/NomarchAgentSetup.exe"; then ok "Backend healthy."; else warn "Backend didn't answer in time — check $LOG_DIR/backend.log"; fi
+    if wait_healthy "http://127.0.0.1:$BACKEND_PORT/health"; then ok "Backend healthy."; else warn "Backend didn't answer in time — check $LOG_DIR/backend.log"; fi
     ensure_superadmin
     wait_healthy "http://127.0.0.1:$FRONTEND_PORT" && ok "Frontend healthy." || warn "Frontend slow to start — check $LOG_DIR/frontend.log"
     print_summary
